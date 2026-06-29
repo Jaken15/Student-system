@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Orders</title>
+</head>
+<body>
+    <h1>Check your Orders</h1>
+    <table border="1">
+        <tr>
+            <th>Customer Name</th>
+            <th>Customer Address</th>
+            <th>Customer Item</th>
+            <th>Quantity</th>
+        <tr>
+            <td>{{order.customer_name}}</td>
+            <td>{{order.item}}</td>
+            <td>{{order.quantity}}</td>
+        </tr>
+    </table>
+    <a href="{% url 'update' order.id %}">Update</a>
+</body>
+</html>

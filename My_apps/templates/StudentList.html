@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Student Record</title>
+    <link rel="stylesheet" href="{% static/css/style.css %}">
+</head>
+<body>
+    <h1>Student List body</h1>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Subject</th>
+            <th>Grade</th>
+        </tr>
+        {%for subject in subjects%}
+          <tr>
+            <td>{{subject.student}}</td>
+            <td>{{subject.subject}}</td>
+            <td>{{subject.grade}}</td>
+          </tr>
+        {%endfor%}
+    </table>
+</body>
+</html>

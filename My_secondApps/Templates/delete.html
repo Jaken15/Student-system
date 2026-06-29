@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete</title>
+</head>
+<body>
+    <h1>Delete Form</h1>
+    {% for customer in customers %}
+    <form action="{% url 'delete' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="customer_id" value="{{ customer.id }}">
+        <button type="submit">
+            {{ customer.name }}
+        </button><br>
+    </form>
+    {% endfor %}
+</body>
+</html>

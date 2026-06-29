@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update</title>
+</head>
+<body>
+    <h1>Edit your information</h1>
+    <form action=" {% url 'update' customer.id %} " method="post">
+        {% csrf_token %}
+        <input type="text" name="item" placeholder="Change item"><br>
+        <input type="text" name="quantity" placeholder="Quantity"><br> <br>
+        <button name="update">Update</button>
+    </form>
+</body>
+</html>

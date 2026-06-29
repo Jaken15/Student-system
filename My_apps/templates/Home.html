@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Student Record</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Student List body</h1>
+    <form method="POST" action="{%url 'create' %}">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="enter name"><br>
+        <input type="text" name="subject" placeholder="enter subject"><br>
+        <input type="text" name="grade" placeholder="enter grade"><br><br>
+        <button type="submit">Submit</button><br>
+        <h1>
+            Student Record
+        </h1>
+        {%for student in students%}
+        <p>
+            {{student.name}}
+        </p>
+        {%endfor%}
+    </form>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Subject</th>
+            <th>Grade</th>
+        </tr>
+        {%for subject in subjects%}
+        <tr>
+            <td>{{subject.student}}</td>
+            <td>{{subject.subject}}</td>
+            <td>{{subject.grade}}</td>
+        </tr>
+        {%endfor%}
+    </table>
+</body>
+</html>
